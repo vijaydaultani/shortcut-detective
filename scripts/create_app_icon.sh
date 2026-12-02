@@ -147,12 +147,13 @@ else
     # This is very basic but works without dependencies
 
     # Create a basic 1024x1024 PNG using macOS built-in tools
-    python3 << 'PYTHON_EOF'
+    python3 - "$PROJECT_DIR" << 'PYTHON_EOF'
 # Fallback using only standard library
 import subprocess
 import os
+import sys
 
-PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_DIR = sys.argv[1]
 ICONS_DIR = os.path.join(PROJECT_DIR, "icons")
 ICONSET_DIR = os.path.join(ICONS_DIR, "AppIcon.iconset")
 
@@ -184,7 +185,7 @@ for size in [16, 32, 128, 256, 512]:
     os.remove(ppm_file)
 
     # Also create @2x versions
-    if size <= 256:
+    if size <= 512:
         double_size = size * 2
         ppm_file = os.path.join(ICONSET_DIR, f"icon_{size}x{size}@2x.ppm")
         png_file = os.path.join(ICONSET_DIR, f"icon_{size}x{size}@2x.png")
